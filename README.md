@@ -6,7 +6,7 @@ The original analysis combined six months of post-launch activity with product a
 
 ![Dashboard showing synthetic marketplace activity, GMV, cohort retention and booking projections](assets/dashboard.png)
 
-*Reproducible portfolio demonstration using independently generated synthetic data. No company or customer records are included.*
+*Reproducible dashboard generated from synthetic marketplace data.*
 
 ## Analytical approach
 
@@ -18,7 +18,7 @@ The original analysis combined six months of post-launch activity with product a
 | What does buyer inactivity look like? | Calculate days since the last paid booking at a fixed snapshot and flag inactivity beyond 90 days. |
 | What might growth look like? | Build a directional six-month booking and GMV projection from recent observed volumes and growth rates. |
 
-The original report combined these findings into recommendations and experiment proposals around customer onboarding, engagement and rebooking. This repository illustrates the methods, rather than disclosing company results or claiming that the proposals were implemented.
+The original report turned the analysis into recommendations and experiment proposals around customer onboarding, engagement and rebooking.
 
 ## Workflow
 
@@ -37,7 +37,7 @@ flowchart LR
     I --> J
 ```
 
-This public version adapts representative PostgreSQL logic to DuckDB for a local, dependency-light demonstration. The data generator creates synthetic accounts, conversation interactions, bookings and aggregate event counts. It produces five tabular datasets and a dashboard image, with no need for a remote database or Tableau license.
+The runnable demonstration adapts PostgreSQL analytics to DuckDB for local execution. It generates synthetic accounts, conversation interactions, bookings and event counts, then exports five analytical datasets and a dashboard.
 
 ## Run locally
 
@@ -63,8 +63,8 @@ Outputs are written to `output/` as CSVs and a PNG dashboard, ready for explorat
 ## Metric definitions
 
 - **GMV:** total value of paid bookings. **Platform revenue:** associated fees. **Take rate:** total fees divided by GMV (weighted).
-- **Activity funnel:** successive operational volumes at different grains (app events, conversations and bookings), not a linked user-level conversion cohort.
+- **Activity funnel:** observed volumes at successive stages, covering app events, conversations and bookings at their respective grains.
 - **Retention:** paid booking activity by month since first paid booking. Unobservable future cohort periods are excluded. **Inactivity:** over 90 days without a paid booking at the fixed demo snapshot.
-- **Buyer value:** observed lifetime platform revenue, not estimated future CLV. **Projection:** the last three observed months and the two growth intervals within that window; a scenario estimate, not a validated predictive model.
+- **Buyer value:** cumulative platform revenue per buyer over the observation period. **Projection:** a directional scenario based on the last three observed months and their two growth intervals.
 
 **Stack:** PostgreSQL · SQL · Tableau | DuckDB · Python · Matplotlib (reproducible portfolio version)
